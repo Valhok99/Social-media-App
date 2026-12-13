@@ -8,7 +8,7 @@
   <!-- Fonturile si librariile se importa inainte de importul fisierelor de stilizare -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
 
   <!-- Dupa importul librariilor externe ar trebui sa facem importul fisierelor de stilizare -->
@@ -17,60 +17,60 @@
 </head>
 
 <body>
-  <header>
+  <header class="topBar">
     <div class="mainSearch">
-      <a href=""><i class="bi bi-facebook logo"></i></a>
-      <input type="search" class="searchInput" placeholder="Search on social media" />
+      <a href="feed.html" aria-label="Home"><i class="bi bi-facebook logo"></i></a>
+      <label class="searchBox">
+        <i class="bi bi-search"></i>
+        <input type="search" class="searchInput" id="searchInput" placeholder="Search on social media"
+          aria-label="Search posts" />
+      </label>
     </div>
 
-    <nav class="mainNavigation">
+    <!-- Pe telefon, meniul de navigare se muta jos pe ecran (vezi feed.css) -->
+    <nav class="mainNavigation" aria-label="Main">
       <ul class="navigation">
         <li>
-          <a href="feed.html"><i class="bi bi-house navIcons" title="Home"></i></a>
+          <a href="feed.html" class="active" title="Home"><i class="bi bi-house-fill navIcons"></i></a>
         </li>
-
         <li>
-          <a href="profile.html"><i class="bi bi-person navIcons" title="Profile"></i></a>
+          <a href="profile.html" title="Profile"><i class="bi bi-person navIcons"></i></a>
         </li>
-
         <li>
-          <a href="recap.html" rel="nofollow noopener">
-            <i class="bi bi-messenger navIcons" title="Send a message"></i>
-          </a>
+          <a href="#" id="newPostNavButton" title="Create a new post"><i class="bi bi-plus-circle navIcons"></i></a>
         </li>
-
         <li>
-          <a href="#"><i class="bi bi-camera-reels navIcons" title="Post a reel"></i></a>
+          <a href="recap.html" title="Send a message"><i class="bi bi-messenger navIcons"></i></a>
+        </li>
+        <li>
+          <a href="landingPage.html" title="Events"><i class="bi bi-calendar-event navIcons"></i></a>
         </li>
       </ul>
     </nav>
 
     <ul class="links">
       <li>
-        <a href="landingPage.html"><i class="bi bi-plus-circle navIcons" title="Create a new post"></i></a>
+        <button type="button" class="bellIcon" id="bellButton" title="View notifications">
+          <i class="bi bi-bell navIcons"></i>
+          <span id="notificationCount">12</span>
+        </button>
       </li>
       <li>
-        <a href="" class="bellIcon">
-          <i class="bi bi-bell navIcons" title="View notifications"></i>
-          <span>12</span>
-        </a>
-      </li>
-      <li>
-        <a href="login.html">
-          <i class="bi bi-gear navIcons" title="Settings"></i>
+        <a href="login.html" id="logoutLink" title="Log out">
+          <i class="bi bi-box-arrow-right navIcons"></i>
         </a>
       </li>
     </ul>
   </header>
 
-  <main>
+  <main class="layout">
     <aside class="leftContent">
-      <div class="sidebar-profile-box">
-        <img src="img/3.jpg" width="100%">
+      <div class="sidebar-profile-box card">
+        <img src="img/3.jpg" class="sidebar-cover" alt="">
         <div class="sidebar-profile-info">
-          <img src="img/profile.jpg">
-          <h1>User Name</h1>
-          <h3>Profession</h3>
+          <img src="img/profile.jpg" alt="Profile photo">
+          <h1 class="currentUserName">User Name</h1>
+          <h3 class="currentUserProfession">Profession</h3>
           <ul>
             <li>Profile views <span>534</span></li>
             <li>Post views <span>4545</span></li>
@@ -78,286 +78,165 @@
           </ul>
         </div>
         <div class="sidebar-profile-link">
-          <a href="#"><img src="img/briefcase.png"> Projects</a>
-          <a href="#"><img src="img/briefcase.png"> Works</a>
+          <a href="profile.html"><img src="img/briefcase.png" alt=""> Projects</a>
+          <a href="profile.html"><img src="img/briefcase.png" alt=""> Works</a>
         </div>
       </div>
-      <div class="sidebar-activity">
+      <div class="sidebar-activity card">
         <h3>RECENT</h3>
-        <a href="#"><img src="img/home.png"> Profession 1</a>
-        <a href="#"><img src="img/home.png"> Profession 2</a>
-        <a href="#"><img src="img/home.png"> Profession 3</a>
-        <a href="#"><img src="img/home.png"> Profession 4</a>
-        <a href="#"><img src="img/home.png"> Profession 5</a>
-        <a href="#"><img src="img/home.png"> Profession 6</a>
+        <a href="#"><img src="img/home.png" alt=""> Profession 1</a>
+        <a href="#"><img src="img/home.png" alt=""> Profession 2</a>
+        <a href="#"><img src="img/home.png" alt=""> Profession 3</a>
         <h3>GROUPS</h3>
-        <a href="#"><img src="img/users.png"> Group 1</a>
-        <a href="#"><img src="img/users.png"> Group 2</a>
-        <a href="#"><img src="img/users.png"> Group 3</a>
-        <a href="#"><img src="img/users.png"> Group 4</a>
+        <a href="#"><img src="img/users.png" alt=""> Group 1</a>
+        <a href="#"><img src="img/users.png" alt=""> Group 2</a>
+        <a href="#"><img src="img/users.png" alt=""> Group 3</a>
       </div>
     </aside>
 
     <section class="mainContent">
-      <div class="post">
-        <div class="postHeader">
-          <div class="profileUserInfo">
-            <a href=""><img src="assests/profile.png" alt="user profile" class="profileImage" /></a>
-            <div class="profileName">
-              <span>Sergiu Savin</span>
-              <span>31 Jul 2024</span>
-            </div>
-          </div>
-
-          <a href="#" class="profileOptions"><i class="bi bi-three-dots"></i></a>
-        </div>
-
-        <div class="content">
-          <div class="imgWrapper">
-            <img src="assests/post.png" alt="travel post" class="imgContent" />
-            <i class="bi bi-info-circle infoIcon" title="Afla mai multe"></i>
-          </div>
-
-          <strong class="postTitle">Titlul postarii</strong>
-
-          <p class="postDescription">
-            Aceasta este prima mea postare facuta pe reteaua de socializare
-            creata de mine in cadrul cursului de Front End Development
-          </p>
-          <a href="landingPage.html" class="readMoreButton"><strong>Read more</strong>acest text nu va fi vizibil</a>
-        </div>
-
-        <div class="reacts">
-          <div class="likesInfo">
-            <i class="bi bi-hand-thumbs-up reactsIcon"></i>
-            <span>10 likes</span>
-          </div>
-
-          <div class="commentsInfo">
-            <span>15 comments</span>
-            <i class="bi bi-chat-dots"></i>
+      <!-- Formular pentru o postare noua -->
+      <form class="composer card" id="composer">
+        <div class="composerTop">
+          <img src="img/profile.jpg" alt="" class="profileImage" />
+          <div class="composerFields">
+            <input type="text" id="composerTitle" placeholder="Title (optional)" maxlength="80" />
+            <textarea id="composerText" rows="2" placeholder="What's on your mind?" maxlength="1000"></textarea>
           </div>
         </div>
 
-        <hr />
-
-        <div class="reactsActions">
-          <ul class="actions">
-            <li class="reaction">
-              <i class="bi bi-hand-thumbs-up"></i>
-              <span>Like</span>
-            </li>
-
-            <li class="reaction">
-              <i class="bi bi-chat-dots"></i>
-              <span>Comment</span>
-            </li>
-
-            <li class="reaction">
-              <i class="bi bi-share"></i>
-              <span>Share</span>
-            </li>
-          </ul>
-        </div>
-
-        <hr />
-
-        <div class="commentSection">
-          <a href=""><img src="assests/profile.png" alt="user profile" class="profileImage" /></a>
-          <input type="text" placeholder="Adauga un comentariu" class="newCommentField" />
-          <button class="insertCommentButton">
-            <i class="bi bi-send"></i>
+        <div class="composerPreview" id="composerPreview" hidden>
+          <img src="" alt="Selected image preview" id="composerPreviewImage" />
+          <button type="button" class="removeImageButton" id="removeImageButton" title="Remove image">
+            <i class="bi bi-x-lg"></i>
           </button>
         </div>
 
-        <div class="userComments">
-          <div class="commentContent">
-            <div class="profileUserComment">
-              <a href=""><img src="assests/profile.png" alt="user profile" class="profileImage" /></a>
-              <span>User name</span>
-            </div>
-
-            <div class="userCommentText">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque,
-              sapiente hic magnam aliquid quo suscipit sit ea mollitia expedita
-              nisi obcaecati voluptatibus corrupti modi minus!
-              <div class="emojiReaction">🥳</div>
-            </div>
-
-            <div class="commentReaction">
-              <strong class="commentReactionButton">Like</strong>
-              <strong class="commentReactionButton">Dislike</strong>
-              <strong class="commentReactionButton">Comment</strong>
-            </div>
-          </div>
-
-          <div class="commentContent">
-            <div class="profileUserComment">
-              <a href=""><img src="assests/profile.png" alt="user profile" class="profileImage" /></a>
-              <span>User name</span>
-            </div>
-
-            <div class="userCommentText">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque,
-              sapiente hic magnam aliquid quo suscipit sit ea mollitia expedita
-              nisi obcaecati voluptatibus corrupti modi minus!
-              <div class="emojiReaction">🥳</div>
-            </div>
-
-            <div class="commentReaction">
-              <strong class="commentReactionButton">Like</strong>
-              <strong class="commentReactionButton">Dislike</strong>
-              <strong class="commentReactionButton">Comment</strong>
-            </div>
-          </div>
-
+        <div class="composerActions">
+          <label class="addPhotoButton">
+            <i class="bi bi-image"></i> Photo
+            <input type="file" accept="image/*" id="composerImage" hidden />
+          </label>
+          <button type="submit" class="publishButton" id="publishButton" disabled>Post</button>
         </div>
-      </div>
+      </form>
 
-      <div class="post">
-        <div class="postHeader">
-          <div class="profileUserInfo">
-            <a href=""><img src="assests/profile.png" alt="user profile" class="profileImage" /></a>
-            <div class="profileName">
-              <span>Sergiu Savin</span>
-              <span>31 Jul 2024</span>
-            </div>
-          </div>
+      <p class="emptyMessage" id="emptyMessage" hidden>No posts match your search.</p>
 
-          <a href="#" class="profileOptions"><i class="bi bi-three-dots"></i></a>
-        </div>
-
-        <div class="content">
-          <div class="imgWrapper">
-            <img src="assests/post.png" alt="travel post" class="imgContent" />
-            <i class="bi bi-info-circle infoIcon" title="Afla mai multe"></i>
-          </div>
-
-          <strong class="postTitle">Titlul postarii</strong>
-
-          <p class="postDescription">
-            Aceasta este prima mea postare facuta pe reteaua de socializare
-            creata de mine in cadrul cursului de Front End Development
-          </p>
-          <a href="landingPage.html" class="readMoreButton"><strong>Read more</strong>acest text nu va fi vizibil</a>
-        </div>
-
-        <div class="reacts">
-          <div class="likesInfo">
-            <i class="bi bi-hand-thumbs-up reactsIcon"></i>
-            <span>10 likes</span>
-          </div>
-
-          <div class="commentsInfo">
-            <span>15 comments</span>
-            <i class="bi bi-chat-dots"></i>
-          </div>
-        </div>
-
-        <hr />
-
-        <div class="reactsActions">
-          <ul class="actions">
-            <li class="reaction">
-              <i class="bi bi-hand-thumbs-up"></i>
-              <span>Like</span>
-            </li>
-
-            <li class="reaction">
-              <i class="bi bi-chat-dots"></i>
-              <span>Comment</span>
-            </li>
-
-            <li class="reaction">
-              <i class="bi bi-share"></i>
-              <span>Share</span>
-            </li>
-          </ul>
-        </div>
-
-        <hr />
-
-        <div class="commentSection">
-          <a href=""><img src="assests/profile.png" alt="user profile" class="profileImage" /></a>
-          <input type="text" placeholder="Adauga un comentariu" class="newCommentField" />
-          <button class="insertCommentButton">
-            <i class="bi bi-send"></i>
-          </button>
-        </div>
-
-        <div class="userComments">
-          <div class="commentContent">
-            <div class="profileUserComment">
-              <a href=""><img src="assests/profile.png" alt="user profile" class="profileImage" /></a>
-              <span>User name</span>
-            </div>
-
-            <div class="userCommentText">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque,
-              sapiente hic magnam aliquid quo suscipit sit ea mollitia expedita
-              nisi obcaecati voluptatibus corrupti modi minus!
-              <div class="emojiReaction">🥳</div>
-            </div>
-
-            <div class="commentReaction">
-              <strong class="commentReactionButton">Like</strong>
-              <strong class="commentReactionButton">Dislike</strong>
-              <strong class="commentReactionButton">Comment</strong>
-            </div>
-          </div>
-
-          <div class="commentContent">
-            <div class="profileUserComment">
-              <a href=""><img src="assests/profile.png" alt="user profile" class="profileImage" /></a>
-              <span>User name</span>
-            </div>
-
-            <div class="userCommentText">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque,
-              sapiente hic magnam aliquid quo suscipit sit ea mollitia expedita
-              nisi obcaecati voluptatibus corrupti modi minus!
-              <div class="emojiReaction">🥳</div>
-            </div>
-
-            <div class="commentReaction">
-              <strong class="commentReactionButton">Like</strong>
-              <strong class="commentReactionButton">Dislike</strong>
-              <strong class="commentReactionButton">Comment</strong>
-            </div>
-          </div>
-
-        </div>
-      </div>
+      <!-- Postarile sunt generate din JavaScript (js/feed.js) -->
+      <div class="posts" id="postsContainer"></div>
     </section>
 
     <aside class="rightContent">
-      <div class="sidebar">
+      <div class="sidebar card">
+        <h3>SHORTCUTS</h3>
         <ul>
-          <li>
-            <a href="#"><ion-icon name="home"></ion-icon>Home</a>
-          </li>
-          <li>
-            <a href="#"><ion-icon name="people"></ion-icon>Groups</a>
-          </li>
-          <li>
-            <a href="#"><ion-icon name="person-add"></ion-icon>Friends</a>
-          </li>
-          <li>
-            <a href="#"><ion-icon name="bag"></ion-icon>Marketplace</a>
-          </li>
+          <li><a href="feed.html"><i class="bi bi-house"></i>Home</a></li>
+          <li><a href="#"><i class="bi bi-people"></i>Groups</a></li>
+          <li><a href="#"><i class="bi bi-person-plus"></i>Friends</a></li>
+          <li><a href="#"><i class="bi bi-bag"></i>Marketplace</a></li>
         </ul>
-        <label for="appt">
-          <input type="time">
-          <input type="text">
-          <input type="phone">
-
-        </label>
       </div>
 
+      <div class="sidebar card">
+        <h3>CONTACTS</h3>
+        <ul class="contacts">
+          <li><img src="img/1.jpg" alt=""><span>Ana Popescu</span><i class="onlineDot"></i></li>
+          <li><img src="img/2.jpg" alt=""><span>Mihai Ionescu</span><i class="onlineDot"></i></li>
+          <li><img src="img/5.jpg" alt=""><span>Ioana Rusu</span></li>
+          <li><img src="img/6.jpg" alt=""><span>Andrei Pop</span></li>
+        </ul>
+      </div>
     </aside>
   </main>
-  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
-  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+  <!-- Sablon (template) pentru o postare; JavaScript il copiaza pentru fiecare postare -->
+  <template id="postTemplate">
+    <article class="post card">
+      <div class="postHeader">
+        <div class="profileUserInfo">
+          <img src="" alt="" class="profileImage postAvatar" />
+          <div class="profileName">
+            <span class="postAuthor"></span>
+            <span class="postDate"></span>
+          </div>
+        </div>
+
+        <div class="optionsWrapper">
+          <button type="button" class="profileOptions" title="Options"><i class="bi bi-three-dots"></i></button>
+          <ul class="optionsMenu" hidden>
+            <li><button type="button" data-action="copy-link"><i class="bi bi-link-45deg"></i> Copy link</button></li>
+            <li><button type="button" data-action="delete-post" class="danger"><i class="bi bi-trash"></i> Delete
+                post</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="imgWrapper">
+          <img src="" alt="" class="imgContent" />
+          <i class="bi bi-heart-fill bigHeart"></i>
+        </div>
+        <strong class="postTitle"></strong>
+        <p class="postDescription"></p>
+        <button type="button" class="readMoreButton" hidden>Read more</button>
+      </div>
+
+      <div class="reacts">
+        <div class="likesInfo">
+          <i class="bi bi-hand-thumbs-up-fill reactsIcon"></i>
+          <span class="likesCount"></span>
+        </div>
+        <button type="button" class="commentsInfo">
+          <span class="commentsCount"></span>
+          <i class="bi bi-chat-dots"></i>
+        </button>
+      </div>
+
+      <div class="reactsActions">
+        <ul class="actions">
+          <li><button type="button" class="reaction likeButton"><i class="bi bi-hand-thumbs-up"></i>
+              <span>Like</span></button></li>
+          <li><button type="button" class="reaction commentButton"><i class="bi bi-chat-dots"></i>
+              <span>Comment</span></button></li>
+          <li><button type="button" class="reaction shareButton"><i class="bi bi-share"></i>
+              <span>Share</span></button></li>
+        </ul>
+      </div>
+
+      <form class="commentSection">
+        <img src="img/profile.jpg" alt="" class="profileImage" />
+        <input type="text" placeholder="Adauga un comentariu" class="newCommentField" maxlength="500"
+          aria-label="Write a comment" />
+        <button type="submit" class="insertCommentButton" title="Send comment">
+          <i class="bi bi-send"></i>
+        </button>
+      </form>
+
+      <div class="userComments"></div>
+    </article>
+  </template>
+
+  <template id="commentTemplate">
+    <div class="commentContent">
+      <img src="" alt="" class="profileImage commentAvatar" />
+      <div class="commentBody">
+        <div class="userCommentText">
+          <strong class="commentAuthor"></strong>
+          <p class="commentText"></p>
+        </div>
+        <div class="commentReaction">
+          <button type="button" class="commentReactionButton commentLike">Like</button>
+          <button type="button" class="commentReactionButton commentReply">Reply</button>
+          <button type="button" class="commentReactionButton commentDelete">Delete</button>
+          <span class="commentMeta"></span>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script src="js/common.js"></script>
+  <script src="js/feed.js"></script>
 </body>
 
 </html>

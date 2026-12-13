@@ -4,13 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Social Media App | Landing Page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/landingPage.css" />
   </head>
   <body>
     <header>
       <a href="feed.html"
-        ><img src="assests/backButton.png" alt="back icon" class="backImage"
+        ><img src="assests/backButton.png" alt="Back to feed" class="backImage"
       /></a>
       <section class="header">
         <a href="feed.html" title="To Feed Section">Landing page</a>
@@ -25,11 +28,12 @@
         cupiditate.
       </p>
 
-      <form action="" class="formContainer">
-        <label for="name">Enter your name</label>
-        <input type="text" id="name" placeholder="Your name" />
-        <p>Example: Sergiu Savin</p>
-        <input type="button" value="Book now" id="callToActionButton" />
+      <form class="formContainer bookingForm" novalidate>
+        <label for="nameTop">Enter your name</label>
+        <input type="text" id="nameTop" placeholder="Your name" autocomplete="name" />
+        <p class="hint">Example: Sergiu Savin</p>
+        <input type="submit" value="Book now" class="callToActionButton" />
+        <p class="bookingMessage" role="status"></p>
       </form>
     </header>
 
@@ -56,12 +60,16 @@
     </section>
 
     <section class="callToActionForm">
-      <form action="" class="formContainer">
-        <label for="name">Enter your name</label>
-        <input type="text" id="name" placeholder="Your name" />
-        <p>Example: Sergiu Savin</p>
-        <input type="button" value="Book now" id="callToActionButton" />
+      <form class="formContainer bookingForm" novalidate>
+        <label for="nameBottom">Enter your name</label>
+        <input type="text" id="nameBottom" placeholder="Your name" autocomplete="name" />
+        <p class="hint">Example: Sergiu Savin</p>
+        <input type="submit" value="Book now" class="callToActionButton" />
+        <p class="bookingMessage" role="status"></p>
       </form>
     </section>
+
+    <script src="js/common.js"></script>
+    <script src="js/landing.js"></script>
   </body>
 </html>

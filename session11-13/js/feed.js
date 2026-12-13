@@ -10,11 +10,11 @@ const SEED_POSTS = [
   {
     id: "p1",
     author: "Sergiu Savin",
-    avatar: "assests/profile.png",
+    avatar: "assets/profile.png",
     date: "2024-07-31T10:00:00",
     title: "Titlul postarii",
     text: "Aceasta este prima mea postare facuta pe reteaua de socializare creata de mine in cadrul cursului de Front End Development. Am invatat HTML, CSS si acum adaug JavaScript ca aplicatia sa devina interactiva: like-uri, comentarii, postari noi si cautare. Toate datele sunt salvate in browser, asa ca raman si dupa ce dai refresh la pagina.",
-    image: "assests/post.png",
+    image: "assets/post.png",
     likes: 10,
     liked: false,
     comments: [

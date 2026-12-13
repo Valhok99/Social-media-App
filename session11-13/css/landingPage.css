@@ -17,7 +17,7 @@ body {
 }
 
 header {
-    background: gray url('../assests/cover.webp');
+    background: gray url('../assets/cover.webp');
     background-size: cover;
     background-position: center;
     min-height: 35rem;

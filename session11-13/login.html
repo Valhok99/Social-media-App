@@ -4,21 +4,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Social Media App | Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/login.css">
 </head>
 <body>
     <section class="formContainer">
-        <h1>Login</h1>
-        <form action="">
+        <h1 id="formTitle">Login</h1>
+        <form id="loginForm" novalidate>
             <div class="formField">
                 <label for="username">Username</label>
-                <input type="text" id="username" placeholder="Enter your username">
+                <input type="text" id="username" placeholder="Enter your username" autocomplete="username">
+                <small class="errorMessage" id="usernameError"></small>
             </div>
 
             <div class="formField">
                 <label for="password">Password</label>
-                <input type="password" id="password" placeholder="Enter your password">
+                <div class="passwordWrapper">
+                    <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password">
+                    <button type="button" class="togglePassword" id="togglePassword" aria-label="Show password">Show</button>
+                </div>
+                <small class="errorMessage" id="passwordError"></small>
             </div>
 
             <div class="formField rememberUserField">
@@ -26,15 +34,18 @@
                 <label for="rememberUser">Click here to remember me</label>
             </div>
 
-            <input type="submit" value="Log in" class="loginButton">
-            <a href="#"><strong>Forgot Password?</strong></a>
+            <input type="submit" value="Log in" class="loginButton" id="submitButton">
+            <a href="#" id="forgotPassword"><strong>Forgot Password?</strong></a>
+            <p class="infoMessage" id="infoMessage" role="status"></p>
         </form>
 
         <hr>
-        <button class="registerButton">Create an account</button>
+        <button type="button" class="registerButton" id="switchModeButton">Create an account</button>
 
         <a href="feed.html">Catre contul meu</a>
     </section>
-    
+
+    <script src="js/common.js"></script>
+    <script src="js/login.js"></script>
 </body>
 </html>

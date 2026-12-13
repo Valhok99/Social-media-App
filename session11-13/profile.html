@@ -5,13 +5,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Social Media App | My Profile</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="profile.css">
 </head>
 
 <body>
     <div class="header_wrapper">
-        <header> <a href="feed.html"><img src="assests/backButton.png" alt="back icon" class="backImage" /></a>
+        <header> <a href="feed.html"><img src="assests/backButton.png" alt="Back to feed" class="backImage" /></a>
         </header>
         <div class="cols_container">
             <div class="left_col">
@@ -19,12 +21,12 @@
                     <img src="img/profile.jpg" alt="Profile photo">
                     <span></span>
                 </div>
-                <h2>User name</h2>
-                <p>Profession</p>
+                <h2 id="profileName">User name</h2>
+                <p id="profileProfession">Profession</p>
                 <p>Email</p>
 
                 <ul class="about">
-                    <li><span>1000</span>Followers</li>
+                    <li><span id="followersCount">1000</span>Followers</li>
                     <li><span>269</span>Following</li>
                     <li><span>23476</span>Likes</li>
                 </ul>
@@ -45,27 +47,39 @@
             <div class="right_col">
                 <nav>
                     <ul>
-                        <li><a href="">Photos</a></li>
-                        <li><a href="">Galleries</a></li>
-                        <li><a href="">Groups</a></li>
-                        <li><a href="">About</a></li>
-
+                        <li><a href="#photos" class="tab active" data-tab="photos">Photos</a></li>
+                        <li><a href="#galleries" class="tab" data-tab="galleries">Galleries</a></li>
+                        <li><a href="#groups" class="tab" data-tab="groups">Groups</a></li>
+                        <li><a href="#about" class="tab" data-tab="about">About</a></li>
                     </ul>
-                    <button>Follow</button>
+                    <button type="button" id="followButton" aria-pressed="false">Follow</button>
                 </nav>
 
-                <div class="photos">
-                    <img src="img/1.jpg" alt="">
-                    <img src="img/2.jpg" alt="">
-                    <img src="img/3.jpg" alt="">
-                    <img src="img/4.jpg" alt="">
-                    <img src="img/5.jpg" alt="">
-                    <img src="img/6.jpg" alt="">
+                <div class="photos" id="photos">
+                    <img src="img/1.jpg" alt="Photo 1" loading="lazy" tabindex="0">
+                    <img src="img/2.jpg" alt="Photo 2" loading="lazy" tabindex="0">
+                    <img src="img/3.jpg" alt="Photo 3" loading="lazy" tabindex="0">
+                    <img src="img/4.jpg" alt="Photo 4" loading="lazy" tabindex="0">
+                    <img src="img/5.jpg" alt="Photo 5" loading="lazy" tabindex="0">
+                    <img src="img/6.jpg" alt="Photo 6" loading="lazy" tabindex="0">
 
                 </div>
+
+                <div class="tabPanel" id="tabPanel" hidden></div>
             </div>
         </div>
     </div>
+
+    <!-- Fereastra pentru poza marita (lightbox) -->
+    <div class="lightbox" id="lightbox" hidden>
+        <button type="button" class="lightboxClose" id="lightboxClose" aria-label="Close">&times;</button>
+        <button type="button" class="lightboxNav prev" id="lightboxPrev" aria-label="Previous photo">&#8249;</button>
+        <img src="" alt="" id="lightboxImage">
+        <button type="button" class="lightboxNav next" id="lightboxNext" aria-label="Next photo">&#8250;</button>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/profile.js"></script>
 </body>
 
 </html>

@@ -4,11 +4,13 @@ body {
     padding: 0;
     box-sizing: border-box;
     min-height: 100vh;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-family: "Poppins", 'Gill Sans', Calibri, sans-serif;
+    color: #1d1d1d;
 }
 
 .backImage {
     width: 3rem;
+    z-index: 5;
     position: fixed;
     top: 1rem;
     left: 1rem;
@@ -65,7 +67,7 @@ a {
     border-radius: 50%;
     bottom: 3px;
     right: 11px;
-    border: 2px solif #fff;
+    border: 2px solid #fff;
 }
 
 .header_wrapper .cols_container .left_col h2 {
@@ -76,7 +78,7 @@ a {
 }
 
 .header_wrapper .cols_container .left_col p {
-    font-size: 0.9 rem;
+    font-size: 0.9rem;
     color: #818181;
     margin: 0;
 }
@@ -91,7 +93,7 @@ a {
     display: flex;
     flex-direction: column;
     color: #818181;
-    font-size: 0.9 rem;
+    font-size: 0.9rem;
 }
 
 .header_wrapper .cols_container .left_col .about li span {
@@ -142,11 +144,31 @@ a {
     border-radius: 4px;
     cursor: pointer;
     margin-top: 20px;
+    font: inherit;
+    font-weight: 600;
+    min-width: 130px;
 }
 
-.header_wrapper .cols_container .right_col nav ul li:nth-child(1) a {
+.header_wrapper .cols_container .right_col nav ul li a {
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.header_wrapper .cols_container .right_col nav ul li a:hover,
+.header_wrapper .cols_container .right_col nav ul li a.active {
     color: #1d1d1d;
+}
+
+.header_wrapper .cols_container .right_col nav ul li a.active {
     font-weight: 600;
+    border-bottom-color: #0091ff;
+}
+
+.header_wrapper .cols_container .right_col nav button.following {
+    background: #fff;
+    color: #0091ff;
+    box-shadow: inset 0 0 0 2px #0091ff;
 }
 
 .header_wrapper .cols_container .right_col nav button:hover {
@@ -155,15 +177,109 @@ a {
 
 .header_wrapper .cols_container .right_col .photos {
     display: grid;
-    grid-template-columns: repeat(auto-fil, minmax (190px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
     gap: 20px;
 }
 
 .header_wrapper .cols_container .right_col .photos img {
-    max-width: 100%;
+    width: 100%;
+    aspect-ratio: 1 / 1;
     display: block;
-    height: 100%;
     object-fit: cover;
+    border-radius: 8px;
+    cursor: zoom-in;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.header_wrapper .cols_container .right_col .photos img:hover,
+.header_wrapper .cols_container .right_col .photos img:focus-visible {
+    transform: scale(1.03);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    outline: none;
+}
+
+.photos[hidden],
+.tabPanel[hidden] {
+    display: none !important;
+}
+
+.tabPanel {
+    padding: 2rem;
+    background: #f5f7fa;
+    border-radius: 8px;
+    color: #555;
+    line-height: 1.7;
+}
+
+/* Telefon: navigarea din profil pe un singur rand, cu scroll orizontal */
+@media (max-width: 867px) {
+    .header_wrapper .cols_container {
+        padding: 0 16px 40px;
+    }
+
+    .header_wrapper .cols_container .right_col nav ul {
+        flex-direction: row;
+        gap: 18px;
+        overflow-x: auto;
+        max-width: 100%;
+    }
+
+    .header_wrapper .cols_container .right_col .photos {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+}
+
+/* Lightbox (poza marita) */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.88);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.lightbox[hidden] {
+    display: none;
+}
+
+.lightbox img {
+    max-width: 90vw;
+    max-height: 85vh;
+    border-radius: 6px;
+    object-fit: contain;
+}
+
+.lightbox button {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    border: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    font-size: 32px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.lightbox button:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.lightboxClose {
+    top: 16px;
+    right: 16px;
+}
+
+.lightboxNav.prev {
+    left: 16px;
+}
+
+.lightboxNav.next {
+    right: 16px;
 }
 
 @media (min-width: 868px) {

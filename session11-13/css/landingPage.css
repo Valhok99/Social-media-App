@@ -7,32 +7,42 @@
     --grey: #888888;
 }
 
+* {
+    font-family: "Poppins", sans-serif;
+}
+
 body {
     margin: 0;
+    overflow-x: hidden;
 }
 
 header {
     background: gray url('../assests/cover.webp');
     background-size: cover;
-    height: 35rem;
+    background-position: center;
+    min-height: 35rem;
+    padding-bottom: 3rem;
     color: var(--white);
 }
 
 header .backImage {
     width: 3rem;
+    z-index: 5;
     position: fixed;
     top: 1rem;
     left: 1rem;
     background-color: transparent;
 }
 
-header a {
+header .header {
+    padding: 1.5rem 0 0 6rem;
+}
+
+header .header a {
     color: var(--white);
     text-decoration: none;
     font-weight: bold;
     font-size: 1.2rem;
-    margin-left: 12rem;
-    padding-top: 3rem;
 }
 
 header h1 {
@@ -101,7 +111,7 @@ header .formContainer input[type="text"] {
     margin-top: 1rem;
 }
 
-header .formContainer input[type="button"] {
+header .formContainer .callToActionButton {
     background-color: var(--orange);
     border: none;
     border-radius: 0.5rem;
@@ -112,7 +122,7 @@ header .formContainer input[type="button"] {
     cursor: pointer;
 }
 
-header .formContainer input[type="button"]:hover {
+header .formContainer .callToActionButton:hover {
     background-color: var(--orangeHover);
 }
 
@@ -149,6 +159,9 @@ header .formContainer input[type="button"]:hover {
 .callToAction img {
     border-radius: 5rem;
     padding: 2rem;
+    max-width: 100%;
+    box-sizing: border-box;
+    align-self: center;
 }
 
 .callToActionForm .formContainer {
@@ -175,7 +188,7 @@ header .formContainer input[type="button"]:hover {
     margin-top: 1rem;
 }
 
-.callToActionForm .formContainer input[type="button"] {
+.callToActionForm .formContainer .callToActionButton {
     background-color: var(--blue);
     border: none;
     border-radius: 0.5rem;
@@ -186,6 +199,113 @@ header .formContainer input[type="button"]:hover {
     cursor: pointer;
 }
 
-.callToActionForm .formContainer input[type="button"]:hover {
-    background-color: var(--blue);
+.callToActionForm .formContainer .callToActionButton:hover {
+    background-color: #006060;
+}
+
+.callToActionForm {
+    padding-bottom: 4rem;
+}
+
+/* Mesajul de dupa "Book now" + campul invalid */
+.formContainer input.invalid {
+    border-color: #d93025 !important;
+    outline-color: #d93025;
+}
+
+.bookingMessage {
+    margin: 0.75rem 0 0;
+    min-height: 1.4em;
+    text-align: center;
+    position: static !important;
+}
+
+.bookingMessage.error {
+    color: #d93025 !important;
+}
+
+.bookingMessage.success {
+    color: var(--blue) !important;
+}
+
+.formContainer .callToActionButton {
+    transition: background-color 0.2s;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 900px) {
+    header h1 {
+        margin: 2rem 2rem 1rem;
+    }
+
+    header .headerDescription {
+        margin: 0.5rem 2rem;
+    }
+
+    header .formContainer {
+        margin: 2rem;
+        max-width: none;
+    }
+
+    .callToAction .callToActionMessage {
+        padding: 3rem 2rem 0;
+        font-size: 1.1rem;
+    }
+
+    .formContainer .callToActionButton {
+        width: auto !important;
+        padding: 0.9rem 2.5rem !important;
+    }
+}
+
+@media (max-width: 560px) {
+    header {
+        min-height: 0;
+    }
+
+    header .header {
+        padding: 1.6rem 0 0 4.5rem;
+    }
+
+    header .backImage {
+        width: 2.5rem;
+    }
+
+    header h1 {
+        font-size: 1.8rem;
+        margin: 1.5rem 1rem 1rem;
+    }
+
+    header h1 span {
+        font-size: 2.1rem;
+    }
+
+    header .headerDescription {
+        margin: 0.5rem 1rem;
+        font-size: 1rem;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+
+    header .formContainer,
+    .callToActionForm .formContainer {
+        margin: 1.5rem 1rem 0;
+        padding: 1.5rem 1.25rem;
+    }
+
+    .formContainer .callToActionButton {
+        width: 100% !important;
+    }
+
+    .callToAction .callToActionMessage {
+        padding: 2rem 1.25rem 0;
+        font-size: 1rem;
+    }
+
+    .callToAction img {
+        border-radius: 2rem;
+        padding: 1rem;
+    }
 }

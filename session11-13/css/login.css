@@ -1,80 +1,177 @@
+* {
+    font-family: "Poppins", sans-serif;
+}
+
 body {
-    background-image: url('../assests/loginBackground.jpg');
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: #2a5d5d url('../assests/loginBackground.jpg') center / cover no-repeat fixed;
 }
 
 a {
     text-decoration: none;
+    color: white;
 }
 
 .formContainer {
-    margin: 5rem auto;
-    width: 95%;
-    max-width: 30rem;
-    border-radius: 0.5rem;
-    background-color: teal;
+    margin: 2rem auto;
+    width: 100%;
+    max-width: 28rem;
+    border-radius: 1rem;
+    background-color: rgba(0, 128, 128, 0.92);
+    backdrop-filter: blur(6px);
     color: white;
-    box-shadow: 0 1px 4px #888;
-    padding: 2rem 4rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+    padding: 2rem 3rem;
     text-align: center;
+}
+
+.formContainer h1 {
+    margin-top: 0;
 }
 
 form {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.75rem;
+}
+
+.formField {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    text-align: left;
 }
 
 .formField input {
-    background-color: lightblue;
-    color: purple;
+    background-color: #e6f6f8;
+    color: #1d2b3a;
     border-radius: 0.5rem;
-    border: 1px solid white;
+    border: 2px solid transparent;
     width: 100%;
-    padding: 0.5rem;
+    padding: 0.65rem 0.8rem;
+    font-size: 1rem;
+    outline: none;
+}
+
+.formField input:focus {
+    border-color: lightblue;
+    background-color: white;
+}
+
+.formField input.invalid {
+    border-color: #ffb4a9;
+}
+
+.errorMessage {
+    color: #ffe08a;
+    font-size: 0.82rem;
+    min-height: 1em;
+}
+
+.passwordWrapper {
+    position: relative;
+}
+
+.passwordWrapper input {
+    padding-right: 4rem;
+}
+
+.togglePassword {
+    position: absolute;
+    right: 0.4rem;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    color: teal;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0.3rem 0.5rem;
+}
+
+.formField.rememberUserField {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
 }
 
 .formField.rememberUserField input {
-    width: 10%;
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: lightblue;
+    cursor: pointer;
 }
 
 .formField.rememberUserField label {
-    text-align: left;
     cursor: pointer;
 }
 
 .loginButton {
     background-color: cadetblue;
+    color: white;
     border: 1px solid white;
-    padding: 0.5rem 2.5rem;
-    border-radius: 0.3rem;
+    padding: 0.7rem 2.5rem;
+    border-radius: 0.5rem;
     cursor: pointer;
-    margin-bottom: 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background-color 0.2s, color 0.2s;
 }
 
 .loginButton:hover {
     background-color: lightblue;
-    border: cadetblue;
     color: #000050;
-    font-weight: bold;
 }
 
 a strong {
     color: yellow;
 }
 
+a[hidden] {
+    display: none;
+}
+
+.infoMessage {
+    margin: 0;
+    min-height: 1.4em;
+    font-weight: 600;
+}
+
 .registerButton {
     background-color: turquoise;
     border: 1px solid white;
-    padding: 0.5rem 2.5rem;
+    padding: 0.7rem 1rem;
     display: block;
-    margin: 0 auto;
+    margin: 0 auto 1rem;
     border-radius: 0.5rem;
     width: 75%;
-    margin-bottom: 1rem;
     cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #0b3b3b;
 }
 
 .registerButton:hover {
-    opacity: 0.8;
-    font-weight: bold;
+    opacity: 0.85;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 0.5rem;
+        background-attachment: scroll;
+    }
+
+    .formContainer {
+        padding: 1.5rem 1.25rem;
+        margin: 1rem auto;
+    }
+
+    .registerButton {
+        width: 100%;
+    }
 }

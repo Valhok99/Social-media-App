@@ -9,7 +9,7 @@ body {
     align-items: center;
     justify-content: center;
     padding: 1rem;
-    background: #2a5d5d url('../assests/loginBackground.jpg') center / cover no-repeat fixed;
+    background: #2a5d5d url('../assets/loginBackground.jpg') center / cover no-repeat fixed;
 }
 
 a {
